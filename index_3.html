@@ -1,0 +1,600 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<!-- ─────────────────────────────────────────────
+  TODO(필수 수정): 아래 항목을 본인 정보로 바꾸세요
+  1) <title> 안의 이름
+  2) 히어로의 이름(YOUR NAME)
+  3) 하단 CONTACT의 이메일 / GitHub / LinkedIn 주소
+  4) AI Projects 카드의 저장소 링크(YOUR_ID)
+────────────────────────────────────────────── -->
+<title>R&D 포트폴리오 — 소재·공정 문제를 데이터와 AI로 해석하는 엔지니어</title>
+<meta name="description" content="배터리 열안전 연구를 대표 사례로, 소재·공정·계면 문제를 데이터와 AI로 해석하고 반도체·디스플레이·장비 산업으로 확장하는 R&D 포트폴리오">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+:root{
+  --paper:#F4F5F2;
+  --card:#FDFDFB;
+  --ink:#171E22;
+  --muted:#5A6670;
+  --accent:#0E5F52;
+  --accent-dim:#E4EEEA;
+  --heat:#C2491D;
+  --heat-dim:#F8E9E1;
+  --line:#D8DBD4;
+  --line-strong:#171E22;
+  --body:"Pretendard Variable",Pretendard,-apple-system,"Segoe UI","Malgun Gothic",sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation:none!important;transition:none!important}
+}
+body{
+  background:var(--paper);color:var(--ink);
+  font-family:var(--body);font-size:16px;line-height:1.78;
+  border-top:3px solid var(--accent);
+  -webkit-font-smoothing:antialiased;
+}
+::selection{background:var(--accent);color:#fff}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline;text-underline-offset:3px}
+:focus-visible{outline:2.5px solid var(--accent);outline-offset:3px}
+b,strong{font-weight:700}
+.wrap{max-width:1020px;margin:0 auto;padding:0 26px}
+
+/* ── nav ── */
+.nav{
+  position:sticky;top:0;z-index:50;
+  background:rgba(244,245,242,.9);backdrop-filter:blur(8px);
+  border-bottom:1px solid var(--line);
+}
+.nav-in{max-width:1020px;margin:0 auto;padding:15px 26px;display:flex;align-items:baseline;gap:22px}
+.nav-logo{font-family:var(--mono);font-size:12.5px;font-weight:600;letter-spacing:.1em;color:var(--ink)}
+.nav-links{margin-left:auto;display:flex;gap:20px;flex-wrap:wrap}
+.nav-links a{font-family:var(--mono);font-size:12px;letter-spacing:.04em;color:var(--muted)}
+.nav-links a:hover{color:var(--ink);text-decoration:none;border-bottom:1.5px solid var(--accent)}
+
+/* ── section header: 고스트 인덱스 + 강한 상단 룰 ── */
+section{padding:84px 0}
+.sec-head{
+  border-top:2px solid var(--line-strong);
+  padding-top:22px;margin-bottom:18px;
+  display:flex;gap:26px;align-items:flex-start;
+}
+.sec-idx{
+  font-family:var(--mono);font-weight:400;font-size:clamp(40px,5vw,58px);
+  line-height:1;color:transparent;-webkit-text-stroke:1px var(--muted);
+  letter-spacing:-.02em;flex:none;translate:0 -4px;
+}
+.sec-en{font-family:var(--mono);font-size:11.5px;letter-spacing:.18em;color:var(--accent);margin-bottom:10px}
+h2{font-size:clamp(23px,3vw,30px);font-weight:700;letter-spacing:-.02em;line-height:1.35;word-break:keep-all}
+.lede{margin-top:14px;color:var(--muted);max-width:700px;word-break:keep-all}
+
+/* ── hero ── */
+.hero{padding:92px 0 76px}
+.hero-grid{display:grid;grid-template-columns:1fr 232px;gap:52px;align-items:start}
+.hero-photo{margin-top:6px}
+.hero-photo .ph{
+  background:var(--card);border:1px solid var(--line);border-radius:4px;
+  padding:9px;display:block;
+}
+.hero-photo img{display:block;width:100%;height:auto;border-radius:2px}
+.hero-photo figcaption{
+  font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;color:var(--muted);
+  margin-top:9px;text-align:center;
+}
+@media (max-width:760px){
+  .hero-grid{grid-template-columns:1fr}
+  .hero-photo{order:-1;max-width:180px}
+}
+.hero-name{font-family:var(--mono);font-size:12.5px;letter-spacing:.1em;color:var(--muted);margin-bottom:26px}
+.hero-name b{color:var(--ink);font-weight:600}
+.hero h1{
+  font-weight:800;letter-spacing:-.028em;
+  font-size:clamp(30px,5.2vw,52px);line-height:1.28;word-break:keep-all;max-width:18em;
+}
+.hero h1 em{font-style:normal;color:var(--accent);box-shadow:inset 0 -0.38em 0 var(--accent-dim)}
+.hero p{margin-top:26px;max-width:640px;color:var(--muted);font-size:17px;word-break:keep-all}
+.hero-domains{
+  margin-top:34px;display:flex;flex-wrap:wrap;
+  font-family:var(--mono);font-size:12.5px;letter-spacing:.03em;color:var(--ink);
+}
+.hero-domains span{padding:8px 0;display:inline-flex;align-items:center}
+.hero-domains span + span::before{content:"/";color:var(--line);margin:0 14px}
+
+/* ── 대표 사례: 계측기 패널 ── */
+.thermal{
+  margin-top:58px;background:var(--card);border:1px solid var(--line);
+  border-radius:4px;overflow:hidden;
+}
+.thermal-top{
+  display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;
+  padding:14px 26px;border-bottom:1px solid var(--line);
+}
+.thermal-top .lbl{font-family:var(--mono);font-size:11.5px;letter-spacing:.16em;color:var(--muted)}
+.thermal-top .lbl b{color:var(--accent);font-weight:600}
+.thermal-read{font-family:var(--mono);font-size:22px;font-weight:600;letter-spacing:-.01em}
+.thermal-read small{font-size:12px;color:var(--muted);font-weight:400;margin-left:6px;letter-spacing:.08em}
+.thermal-body{padding:26px}
+.thermal-note{font-size:13.5px;color:var(--muted);word-break:keep-all}
+input[type=range]{
+  width:100%;margin-top:12px;appearance:none;-webkit-appearance:none;height:34px;background:transparent;cursor:pointer;
+}
+input[type=range]::-webkit-slider-runnable-track{height:7px;border-radius:2px;background:linear-gradient(90deg,#CFE3DD 0%,#E8D9B8 47%,#EFC3A6 60%,#E8A17C 100%);border:1px solid var(--line)}
+input[type=range]::-moz-range-track{height:7px;border-radius:2px;background:linear-gradient(90deg,#CFE3DD 0%,#E8D9B8 47%,#EFC3A6 60%,#E8A17C 100%);border:1px solid var(--line)}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;width:20px;height:20px;margin-top:-7.5px;border-radius:50%;background:var(--ink);border:3px solid var(--card);box-shadow:0 1px 4px rgba(23,30,34,.4)}
+input[type=range]::-moz-range-thumb{width:14px;height:14px;border-radius:50%;background:var(--ink);border:3px solid var(--card);box-shadow:0 1px 4px rgba(23,30,34,.4)}
+.thermal-scale{display:flex;justify-content:space-between;font-family:var(--mono);font-size:11px;color:var(--muted);margin-top:6px;letter-spacing:.02em}
+.state{
+  margin-top:20px;display:flex;gap:12px;align-items:flex-start;
+  border-left:3px solid var(--accent);background:var(--accent-dim);
+  padding:14px 18px;font-size:14.5px;line-height:1.65;word-break:keep-all;
+}
+.state.hot{border-left-color:var(--heat);background:var(--heat-dim)}
+.state .st{font-family:var(--mono);font-size:11px;letter-spacing:.1em;flex:none;margin-top:5px;color:var(--accent);font-weight:600}
+.state.hot .st{color:var(--heat)}
+.thermal-foot{padding:16px 26px;border-top:1px dashed var(--line);font-size:13.5px;color:var(--muted);word-break:keep-all}
+
+/* ── flow: 룰 구분 컬럼 ── */
+.flow{display:grid;grid-template-columns:repeat(5,1fr);margin-top:40px;border-top:1px solid var(--line)}
+.step{padding:24px 20px 8px 0;border-right:1px solid var(--line);margin-right:20px}
+.step:last-child{border-right:none;margin-right:0;padding-right:0}
+.step .k{font-family:var(--mono);font-size:11px;letter-spacing:.14em;color:var(--accent);font-weight:600;margin-bottom:12px}
+.step h3{font-size:15.5px;font-weight:700;margin-bottom:8px;word-break:keep-all;line-height:1.45}
+.step p{font-size:13.5px;color:var(--muted);word-break:keep-all;line-height:1.7}
+@media (max-width:900px){
+  .flow{grid-template-columns:1fr}
+  .step{border-right:none;margin-right:0;padding:20px 0;border-bottom:1px solid var(--line)}
+  .step:last-child{border-bottom:none}
+}
+.findings{margin-top:36px;border-left:3px solid var(--accent);padding:6px 0 6px 24px}
+.findings h3{font-size:15.5px;margin-bottom:10px}
+.findings ul{padding-left:18px;font-size:14.5px;color:var(--muted)}
+.findings li{margin-bottom:7px;word-break:keep-all}
+
+/* ── framework: 3열 ── */
+.frame{display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin-top:40px;border:1px solid var(--line);background:var(--card);border-radius:4px;overflow:hidden}
+.frame-col{padding:28px 26px;border-right:1px solid var(--line)}
+.frame-col:last-child{border-right:none}
+.frame-col .no{font-family:var(--mono);font-size:11px;letter-spacing:.14em;color:var(--muted);margin-bottom:14px}
+.frame-col h3{font-size:16.5px;font-weight:700;margin-bottom:10px;word-break:keep-all}
+.frame-col h3 span{display:block;font-family:var(--mono);font-size:11.5px;font-weight:500;color:var(--accent);letter-spacing:.08em;margin-bottom:6px}
+.frame-col p{font-size:14px;color:var(--muted);word-break:keep-all}
+@media (max-width:820px){
+  .frame{grid-template-columns:1fr}
+  .frame-col{border-right:none;border-bottom:1px solid var(--line)}
+  .frame-col:last-child{border-bottom:none}
+}
+.frame-apply{margin-top:22px;font-size:14.5px;color:var(--muted);word-break:keep-all;max-width:760px}
+.frame-apply b{color:var(--ink)}
+
+/* ── projects ── */
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:0;margin-top:40px;border:1px solid var(--line);background:var(--card);border-radius:4px;overflow:hidden}
+.card{padding:30px 28px;border-right:1px solid var(--line);display:flex;flex-direction:column;position:relative}
+.card:last-child{border-right:none}
+.card::before{content:"";position:absolute;left:0;top:0;width:100%;height:3px;background:var(--accent);transform:scaleX(0);transform-origin:left;transition:transform .25s ease}
+.card:hover::before{transform:scaleX(1)}
+@media (max-width:900px){
+  .card{border-right:none;border-bottom:1px solid var(--line)}
+  .card:last-child{border-bottom:none}
+}
+.badge{font-family:var(--mono);font-size:11px;letter-spacing:.1em;margin-bottom:16px;color:var(--muted)}
+.badge.now{color:var(--accent);font-weight:600}
+.card h3{font-size:17.5px;font-weight:700;line-height:1.4;margin-bottom:10px;word-break:keep-all}
+.card p{font-size:14px;color:var(--muted);word-break:keep-all;flex:1}
+.card .stack{margin-top:18px;font-family:var(--mono);font-size:11.5px;color:var(--muted);line-height:2}
+.card .stack span + span::before{content:"·";margin:0 8px;color:var(--line)}
+.card .link{margin-top:14px;font-family:var(--mono);font-size:12.5px;font-weight:600}
+
+/* ── activities: 룰 리스트 ── */
+.acts{margin-top:40px;border-top:1px solid var(--line)}
+.act{
+  display:grid;grid-template-columns:200px 1fr;gap:24px;
+  padding:22px 0;border-bottom:1px solid var(--line);
+}
+.act .cat{font-family:var(--mono);font-size:11.5px;letter-spacing:.1em;color:var(--accent);font-weight:600;padding-top:4px}
+.act h3{font-size:16px;font-weight:700;margin-bottom:5px;word-break:keep-all}
+.act p{font-size:14px;color:var(--muted);word-break:keep-all}
+@media (max-width:640px){.act{grid-template-columns:1fr;gap:6px}}
+
+/* ── skills: 데이터시트 ── */
+.skills{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:0;margin-top:40px;border:1px solid var(--line);background:var(--card);border-radius:4px;overflow:hidden}
+.skill-col{padding:26px 24px;border-right:1px solid var(--line)}
+.skill-col:last-child{border-right:none}
+@media (max-width:960px){
+  .skills{grid-template-columns:repeat(2,1fr)}
+  .skill-col:nth-child(2){border-right:none}
+  .skill-col:nth-child(-n+2){border-bottom:1px solid var(--line)}
+}
+@media (max-width:560px){
+  .skills{grid-template-columns:1fr}
+  .skill-col{border-right:none;border-bottom:1px solid var(--line)}
+  .skill-col:last-child{border-bottom:none}
+}
+.skill-col h3{font-family:var(--mono);font-size:11px;letter-spacing:.16em;color:var(--accent);margin-bottom:16px;font-weight:600}
+.skill-col ul{list-style:none}
+.skill-col li{
+  padding:8px 0;font-size:14px;word-break:keep-all;
+  display:flex;justify-content:space-between;align-items:baseline;gap:10px;
+}
+.skill-col li::after{content:"";order:1;flex:1;border-bottom:1px dotted var(--line);translate:0 -4px}
+.skill-col li span{order:2;font-family:var(--mono);font-size:11px;color:var(--muted);white-space:nowrap}
+
+/* ── industry ── */
+.map{margin-top:40px;border-top:1px solid var(--line)}
+.map-row{
+  display:grid;grid-template-columns:200px 1fr;gap:24px;align-items:baseline;
+  padding:20px 0;border-bottom:1px solid var(--line);
+}
+.map-row .ind{font-weight:700;font-size:15.5px}
+.map-row p{font-size:14px;color:var(--muted);word-break:keep-all}
+@media (max-width:640px){.map-row{grid-template-columns:1fr;gap:5px}}
+.map-note{margin-top:22px;font-size:14.5px;color:var(--muted);word-break:keep-all;max-width:760px}
+.map-note b{color:var(--ink)}
+
+/* ── contact: 풀블리드 잉크 밴드 ── */
+.contact{background:var(--ink);color:#E8ECEA;padding:88px 0 96px;margin-top:20px}
+.contact .sec-head{border-top-color:rgba(255,255,255,.35)}
+.contact .sec-idx{-webkit-text-stroke-color:rgba(255,255,255,.4)}
+.contact .sec-en{color:#7DC4B3}
+.contact h2{color:#fff}
+.contact p{color:#9AA8A4;max-width:560px;word-break:keep-all;margin-top:14px}
+.contact-links{margin-top:34px;display:flex;gap:0;flex-wrap:wrap;border:1px solid rgba(255,255,255,.25)}
+.contact-links a{
+  font-family:var(--mono);font-size:13px;letter-spacing:.08em;padding:14px 26px;
+  color:#fff;border-right:1px solid rgba(255,255,255,.25);
+}
+.contact-links a:last-child{border-right:none}
+.contact-links a:hover{background:rgba(255,255,255,.08);text-decoration:none}
+footer{background:var(--ink);padding:0 0 34px;text-align:center;font-family:var(--mono);font-size:11.5px;color:#5F6E6A}
+
+/* reveal */
+.reveal{opacity:0;transform:translateY(12px);transition:opacity .5s ease,transform .5s ease}
+.reveal.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+
+<nav class="nav" aria-label="주요 메뉴">
+  <div class="nav-in">
+    <span class="nav-logo">R&amp;D PORTFOLIO</span>
+    <div class="nav-links">
+      <a href="#research">RESEARCH</a>
+      <a href="#framework">FRAMEWORK</a>
+      <a href="#projects">AI PROJECTS</a>
+      <a href="#activities">ACTIVITIES</a>
+      <a href="#skills">SKILLS</a>
+      <a href="#industry">INDUSTRY</a>
+      <a href="#contact">CONTACT</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero wrap">
+  <div class="hero-grid">
+    <div class="hero-main">
+      <!-- TODO: 이름을 본인 것으로 수정 -->
+      <p class="hero-name"><b>YOUR NAME</b> — M.S. MATERIALS SCIENCE &amp; ENGINEERING · 2027.02 졸업 예정</p>
+      <h1>소재·공정의 문제를<br><em>데이터와 AI</em>로 해석하는<br>R&amp;D 엔지니어</h1>
+      <p>배터리 열안전 연구를 대표 사례로, 극한 환경에서 소재의 기능을 설계하고 공정 조건에 따라 계면과 성능이 어떻게 달라지는지 추적해 왔습니다. 이 문제 해결 구조는 배터리에 갇히지 않습니다 — 반도체 박막·계면, 디스플레이 소재 신뢰성, 장비 공정 데이터까지 같은 언어로 확장됩니다.</p>
+      <div class="hero-domains" aria-label="핵심 역량 영역">
+        <span>Materials R&amp;D</span>
+        <span>Process &amp; Interface Analysis</span>
+        <span>Python · AI · Data</span>
+        <span>Semiconductor · Display</span>
+      </div>
+    </div>
+    <figure class="hero-photo">
+      <span class="ph"><img src="profile.jpg" alt="프로필 사진" width="431" height="575"></span>
+      <!-- TODO: 캡션의 이름을 본인 것으로 수정 -->
+      <figcaption>YOUR NAME · SEOUL, KR</figcaption>
+    </figure>
+  </div>
+
+  <!-- 대표 사례 인터랙티브: 계측기 패널 -->
+  <div class="thermal" aria-label="대표 연구 사례 — 온도에 반응하는 소재 설계">
+    <div class="thermal-top">
+      <span class="lbl"><b>REPRESENTATIVE CASE</b> — 온도에 반응하는 소재 설계</span>
+      <span class="thermal-read"><span id="tempRead">25</span>°C<small>CELL TEMP</small></span>
+    </div>
+    <div class="thermal-body">
+      <label for="tempSlider" class="thermal-note">슬라이더를 움직여 셀 온도를 올려보세요. 소재가 언제, 어떻게 개입하는지 보입니다.</label>
+      <input type="range" id="tempSlider" min="25" max="250" value="25" step="1" aria-describedby="stateMsg">
+      <div class="thermal-scale"><span>25</span><span>~130 분리막 수축</span><span>≥160 ADP 작동</span><span>250</span></div>
+      <div class="state" id="stateBox" role="status">
+        <span class="st" id="stateTag">NORMAL</span>
+        <span id="stateMsg">정상 작동 구간 — ADP는 비활성 상태로 셀 성능에 개입하지 않습니다.</span>
+      </div>
+    </div>
+    <p class="thermal-foot">ADP(NH₄H₂PO₄)는 평상시 잠들어 있다가 <b>160°C 이상</b>에서 흡열 분해하며 발열 연쇄를 차단하는 열 반응형 소재입니다. 이 연구의 본질은 특정 배터리 소재 개발이 아니라, <b>온도·계면·반응성이라는 변수를 공정적으로 제어해 본 문제 해결 경험</b>입니다.</p>
+  </div>
+</header>
+
+<main>
+<section class="wrap reveal" id="positioning">
+  <div class="sec-head">
+    <span class="sec-idx" aria-hidden="true">00</span>
+    <div>
+      <p class="sec-en">POSITIONING</p>
+      <h2>특정 소재가 아니라, 문제의 구조를 다룹니다</h2>
+    </div>
+  </div>
+  <p class="lede">실험이 예상과 다르게 나왔을 때 가장 먼저 하는 일은 원인의 후보를 나누는 것입니다. <b>소재 자체의 문제인지, 공정 결함인지, 계면 반응인지, 수분·잔류물·분산 문제인지</b> — 이를 분리하기 위해 대조군을 설계하고 데이터를 교차 비교합니다. 이 사고방식은 배터리 안전 연구에서 훈련되었지만, 박막·계면·오염·열처리·저항 변화를 다루는 모든 첨단산업에서 동일하게 작동합니다.</p>
+</section>
+
+<section class="wrap reveal" id="research">
+  <div class="sec-head">
+    <span class="sec-idx" aria-hidden="true">01</span>
+    <div>
+      <p class="sec-en">FLAGSHIP RESEARCH</p>
+      <h2>열 반응형 ADP 분리막을 통한 리튬이온전지 열폭주 억제</h2>
+    </div>
+  </div>
+  <p class="lede">Li metal / LCO 셀에서 ADP 코팅 분리막의 성능·안전성·실패 메커니즘을 규명하는 석사 학위 연구. 결과의 나열이 아니라, 문제를 어떻게 좁혀갔는지의 과정으로 정리했습니다.</p>
+  <div class="flow">
+    <div class="step"><div class="k">PROBLEM</div><h3>안전과 성능의 충돌</h3><p>안전 첨가제는 대개 저항 증가로 성능을 희생시킴. 평상시에는 개입하지 않다가 위험 온도에서만 작동하는 소재가 필요.</p></div>
+    <div class="step"><div class="k">HYPOTHESIS</div><h3>ADP 기반 active Li⁺ depletion</h3><p>160°C 이상에서 ADP가 흡열 분해하며 활성 리튬을 소모하고 보호층을 형성해 발열 연쇄를 차단할 것으로 가설 수립.</p></div>
+    <div class="step"><div class="k">CONTROL</div><h3>대조군으로 변수 분리</h3><p>PE-only, ADP 코팅 분리막, PE 인터레이어 조합에 더해 Li/Li·SS/SS 대칭셀과 LCO/Li 풀셀을 설계 — 소재 효과, 공정 결함, 계면 반응을 분리.</p></div>
+    <div class="step"><div class="k">ANALYSIS</div><h3>신호를 연결해 해석</h3><p>EIS·GCD·OCV의 전기화학 신호와 SEM·XRD·XPS·ICP-OES의 구조·조성 분석을 교차 연결. 상충하는 데이터를 버리지 않고 원인을 가설화.</p></div>
+    <div class="step"><div class="k">ITERATION</div><h3>공정 개선으로 환류</h3><p>입자 크기, 로딩량, 코팅 균일성, 수분·잔류물, 계면 접촉 위치를 변수로 다음 실험과 공정 조건을 재설계.</p></div>
+  </div>
+  <div class="findings">
+    <h3>이 프로젝트가 증명하는 것</h3>
+    <ul>
+      <li>상충하는 데이터(EIS vs GCD)를 만났을 때 어느 한쪽을 버리지 않고 원인을 가설화해 검증하는 태도</li>
+      <li>질문에 맞게 분석 도구를 선택하고 조합하는 능력 — 전기화학 신호와 표면·조성 분석의 교차 검증</li>
+      <li>분리막 코팅·셀 제작 등 공정 변수를 직접 통제한 경험 — 공정개발·품질 직무의 사고방식과 동일</li>
+    </ul>
+  </div>
+</section>
+
+<section class="wrap reveal" id="framework">
+  <div class="sec-head">
+    <span class="sec-idx" aria-hidden="true">02</span>
+    <div>
+      <p class="sec-en">RESEARCH FRAMEWORK</p>
+      <h2>나의 연구 방식 — 산업이 바뀌어도 유지되는 구조</h2>
+    </div>
+  </div>
+  <div class="frame">
+    <div class="frame-col">
+      <div class="no">A</div>
+      <h3><span>DEEP UNDERSTANDING</span>본질에서 출발</h3>
+      <p>현상을 결과로만 보지 않고 물리·화학적 본질부터 이해합니다. 왜 이 온도에서, 왜 이 계면에서 반응이 일어나는지를 먼저 묻습니다.</p>
+    </div>
+    <div class="frame-col">
+      <div class="no">B</div>
+      <h3><span>STRATEGIC EXECUTION</span>변수를 분리하는 설계</h3>
+      <p>원인 후보를 나누고, 각 후보를 검증할 수 있는 대조군을 설계합니다. 한 번의 실험이 하나의 질문에 답하도록 만듭니다.</p>
+    </div>
+    <div class="frame-col">
+      <div class="no">C</div>
+      <h3><span>FEEDBACK LOOP</span>결과를 다시 설계로</h3>
+      <p>분석 결과를 바탕으로 가설과 공정 조건을 재설계합니다. 실패한 실험도 원인이 분류되면 다음 설계의 입력값이 됩니다.</p>
+    </div>
+  </div>
+  <p class="frame-apply">이 구조는 배터리에만 유효한 것이 아닙니다. <b>반도체 공정 조건 최적화, 박막·계면 불량 분석, 디스플레이 소재 신뢰성 평가, 장비 공정 데이터 해석</b> — 대상이 바뀌어도 같은 방식으로 문제를 좁혀갈 수 있습니다.</p>
+</section>
+
+<section class="wrap reveal" id="projects">
+  <div class="sec-head">
+    <span class="sec-idx" aria-hidden="true">03</span>
+    <div>
+      <p class="sec-en">AI &times; DOMAIN PROJECTS</p>
+      <h2>도메인 전문성을 증폭하는 도구로서의 AI</h2>
+    </div>
+  </div>
+  <p class="lede">AI를 전공으로 전환하는 것이 아니라, <b>문헌 조사 자동화, 실험 데이터 정리, 공정 변수 구조화, 가상 실험 콘텐츠 설계</b>처럼 재료·공정 연구의 병목을 푸는 도구로 사용합니다. 세 프로젝트 모두 제가 실제로 겪은 병목에서 출발했습니다.</p>
+  <div class="cards">
+    <div class="card">
+      <span class="badge now">[ IN PROGRESS ]</span>
+      <h3>연구 문헌 LLM 마이닝 파이프라인</h3>
+      <p>논문에서 소재·트리거 온도·억제 메커니즘·셀 구성 같은 핵심 변수를 LLM으로 추출·구조화하는 도구. 배터리 열안전 문헌에서 시작했지만, 변수 정의만 바꾸면 반도체·디스플레이 등 소재·공정 문헌 전반에 적용되는 구조로 설계.</p>
+      <div class="stack"><span>Python</span><span>LLM API</span><span>Prompt Engineering</span><span>Pandas</span></div>
+      <!-- TODO: 저장소 주소로 수정 -->
+      <a class="link" href="https://github.com/YOUR_ID/llm-literature-miner">REPOSITORY →</a>
+    </div>
+    <div class="card">
+      <span class="badge">[ PLANNED · 2026 Q3 ]</span>
+      <h3>소재 열화·이상 징후 예측 ML</h3>
+      <p>NASA / CALCE 공개 배터리 데이터셋으로 용량 열화와 열적 이상 징후를 예측. 도메인 지식으로 물리적으로 의미 있는 피처를 설계하는 것이 모델 성능을 어떻게 바꾸는지가 핵심 스토리 — 공정 데이터 해석 직무와 직결.</p>
+      <div class="stack"><span>scikit-learn</span><span>Feature Engineering</span><span>Pandas · Matplotlib</span><span>SQL</span></div>
+      <a class="link" href="https://github.com/YOUR_ID/battery-degradation-ml">REPOSITORY →</a>
+    </div>
+    <div class="card">
+      <span class="badge">[ COMPETITION ]</span>
+      <h3>반도체 8공정 가상 실험 콘텐츠</h3>
+      <p>가상융합 서비스 개발자 경진대회 출품. Unity 기반으로 반도체 8대 공정을 이론→시뮬레이션 구조로 학습하고, 공정 변수 조작에 따른 성공/실패 분기와 AI 생성 실험 리포트를 제공하는 교육 콘텐츠 기획·개발.</p>
+      <div class="stack"><span>Unity</span><span>기획·개발계획서</span><span>Generative AI</span></div>
+      <a class="link" href="https://github.com/YOUR_ID/semiconductor-8process">REPOSITORY →</a>
+    </div>
+  </div>
+</section>
+
+<section class="wrap reveal" id="activities">
+  <div class="sec-head">
+    <span class="sec-idx" aria-hidden="true">04</span>
+    <div>
+      <p class="sec-en">ACTIVITIES</p>
+      <h2>연구실 밖에서 확장해 온 것들</h2>
+    </div>
+  </div>
+  <p class="lede">소재 전공을 기반으로 반도체 장비 산업, AI 융합 프로젝트, 교육 콘텐츠까지 관심을 넓혀 온 기록입니다.</p>
+  <div class="acts">
+    <div class="act">
+      <span class="cat">SEMICONDUCTOR</span>
+      <div>
+        <h3>WISET–Lam Research Global Mentoring</h3>
+        <p>글로벌 반도체 장비 기업 멘토링 프로그램 참여. 배터리 연구에서 다룬 소재·공정·계면 문제가 증착(ALD)·식각 등 반도체 공정과 어떻게 연결되는지 materials &amp; process engineer 관점에서 탐색.</p>
+      </div>
+    </div>
+    <div class="act">
+      <span class="cat">RESEARCH TEAM</span>
+      <div>
+        <h3>WISET Engineering Research Team Project</h3>
+        <p>공학 연구팀 프로젝트 수행. 팀 단위로 문제를 정의하고 역할을 나눠 결과물을 만드는 협업 연구 경험.</p>
+      </div>
+    </div>
+    <div class="act">
+      <span class="cat">EARLY RESEARCH</span>
+      <div>
+        <h3>Undergraduate Research Opportunity Program (UROP)</h3>
+        <p>학부 시절 연구 프로그램 참여로 실험 설계와 데이터 해석의 기초를 다짐. 대학원 연구로 이어지는 출발점.</p>
+      </div>
+    </div>
+    <div class="act">
+      <span class="cat">EDUCATION · AI</span>
+      <div>
+        <h3>AI 기반 교육 콘텐츠 기획</h3>
+        <p>Unity/Unreal 환경에서 공정 교육용 가상 실험 콘텐츠를 기획. 전공 지식을 비전공자가 체험할 수 있는 구조로 번역하는 경험 — 기술을 설명하는 능력도 R&amp;D 역량이라고 생각합니다.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="wrap reveal" id="skills">
+  <div class="sec-head">
+    <span class="sec-idx" aria-hidden="true">05</span>
+    <div>
+      <p class="sec-en">TECHNICAL SKILLS</p>
+      <h2>장비 앞에서, 그리고 데이터 앞에서</h2>
+    </div>
+  </div>
+  <div class="skills">
+    <div class="skill-col">
+      <h3>CHARACTERIZATION</h3>
+      <ul>
+        <li>SEM <span>표면·단면 형상</span></li>
+        <li>XRD <span>결정 구조</span></li>
+        <li>XPS <span>표면 화학종</span></li>
+        <li>ICP-OES <span>원소 정량</span></li>
+        <li>TGA / DSC <span>열 안정성</span></li>
+      </ul>
+    </div>
+    <div class="skill-col">
+      <h3>ELECTROCHEMICAL</h3>
+      <ul>
+        <li>EIS <span>계면 저항</span></li>
+        <li>GCD <span>수명·율속</span></li>
+        <li>CV <span>산화·환원 거동</span></li>
+        <li>I–V <span>전기적 특성</span></li>
+        <li>OCV 추적 <span>자가방전·안정성</span></li>
+      </ul>
+    </div>
+    <div class="skill-col">
+      <h3>PROCESS &amp; CELL</h3>
+      <ul>
+        <li>Coin cell assembly <span>Li metal / LCO</span></li>
+        <li>Glove box <span>불활성 분위기</span></li>
+        <li>Separator coating <span>직접 설계·제작</span></li>
+        <li>Plasma treatment <span>표면 개질</span></li>
+      </ul>
+    </div>
+    <div class="skill-col">
+      <h3>DATA &amp; AI</h3>
+      <ul>
+        <li>Python <span>Pandas · Matplotlib</span></li>
+        <li>LLM 활용 <span>Prompt engineering</span></li>
+        <li>SQL <span>SQLD 준비 중</span></li>
+        <li>Unity / Unreal <span>콘텐츠 기획</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="wrap reveal" id="industry">
+  <div class="sec-head">
+    <span class="sec-idx" aria-hidden="true">06</span>
+    <div>
+      <p class="sec-en">INDUSTRY REACH</p>
+      <h2>같은 문제 구조, 다른 산업</h2>
+    </div>
+  </div>
+  <div class="map">
+    <div class="map-row"><div class="ind">배터리</div><p>안전 소재 설계, 계면 저항 해석, 셀 실패 분석 — 현재 연구 그 자체.</p></div>
+    <div class="map-row"><div class="ind">반도체</div><p>박막 증착·열처리·잔류물·계면 결함 관리는 분리막 코팅 최적화와 동일한 문제 구조. Lam Research 멘토링으로 장비·공정 산업의 언어를 익힘.</p></div>
+    <div class="map-row"><div class="ind">디스플레이 · 소재</div><p>소재와 공정 조건이 성능·신뢰성에 주는 영향을 표면 분석으로 추적하는 역량 직결.</p></div>
+    <div class="map-row"><div class="ind">장비 · 품질 · 공정개발</div><p>대조군 설계로 원인을 분리하는 사고방식은 불량 분석(FA)·수율 개선·공정 균일성 관리의 핵심 언어.</p></div>
+    <div class="map-row"><div class="ind">AI · 데이터</div><p>공정·실험 데이터를 구조화하고 도메인 지식으로 피처를 설계하는 역량 — 제조 데이터 분석 직무의 차별점.</p></div>
+  </div>
+  <p class="map-note">이 산업들은 서로 다른 분야처럼 보이지만, <b>박막·계면·오염·수분·잔류물·열처리·저항 변화·공정 균일성</b>이라는 공통의 문제 구조를 공유합니다. 저는 그 공통 구조를 다루는 훈련을 해 왔습니다.</p>
+</section>
+</main>
+
+<section class="contact" id="contact">
+  <div class="wrap reveal">
+    <div class="sec-head">
+      <span class="sec-idx" aria-hidden="true">07</span>
+      <div>
+        <p class="sec-en">CONTACT</p>
+        <h2>함께 문제를 풀 준비가 되어 있습니다</h2>
+      </div>
+    </div>
+    <p>2027년 2월 졸업 예정이며, 서울 기반의 R&amp;D·공정개발·기술분석·AI 융합 직무를 찾고 있습니다. 이력서와 상세 연구 자료는 요청 시 공유합니다.</p>
+    <div class="contact-links">
+      <!-- TODO: 아래 세 링크를 본인 주소로 수정 -->
+      <a href="mailto:your.email@example.com">EMAIL</a>
+      <a href="https://github.com/YOUR_ID" rel="noopener">GITHUB</a>
+      <a href="https://www.linkedin.com/in/YOUR_ID" rel="noopener">LINKEDIN</a>
+    </div>
+  </div>
+</section>
+
+<footer>MATERIALS &times; DATA — SELF-BUILT PAGE · 2026</footer>
+
+<script>
+(function(){
+  "use strict";
+  // ── 대표 사례 인터랙션: 열 반응형 소재 시뮬레이터 ──
+  var slider = document.getElementById("tempSlider");
+  var read = document.getElementById("tempRead");
+  var box = document.getElementById("stateBox");
+  var tag = document.getElementById("stateTag");
+  var msg = document.getElementById("stateMsg");
+
+  function update(){
+    var t = Number(slider.value);
+    read.textContent = t;
+    if (t < 130){
+      box.className = "state";
+      tag.textContent = "NORMAL";
+      msg.innerHTML = "정상 작동 구간 — ADP는 비활성 상태로 셀 성능에 개입하지 않습니다.";
+    } else if (t < 160){
+      box.className = "state hot";
+      tag.textContent = "RISK";
+      msg.innerHTML = "위험 구간 — 분리막 수축·내부 단락 위험이 커지며 발열이 가속됩니다. 일반 셀은 여기서 열폭주로 진행됩니다.";
+    } else {
+      box.className = "state";
+      tag.textContent = "SUPPRESSED";
+      msg.innerHTML = "<b>ADP 작동(≥160°C)</b> — 흡열 분해로 열을 흡수하고, 활성 리튬 소모와 보호층 형성으로 발열 연쇄반응을 차단합니다.";
+    }
+  }
+  slider.addEventListener("input", update);
+  update();
+
+  // ── 스크롤 리빌 (모션 최소화 설정 존중) ──
+  var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var items = document.querySelectorAll(".reveal");
+  if (reduce || !("IntersectionObserver" in window)){
+    items.forEach(function(el){ el.classList.add("in"); });
+  } else {
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if (e.isIntersecting){ e.target.classList.add("in"); io.unobserve(e.target); }
+      });
+    }, {threshold:0.1});
+    items.forEach(function(el){ io.observe(el); });
+  }
+})();
+</script>
+</body>
+</html>
